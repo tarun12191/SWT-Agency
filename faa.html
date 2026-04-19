@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SWT Agency | Premium Websites for Cafes & Restaurants</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-black: #080808;
+            --color-white: #ffffff;
+            --color-beige: #e6dfd1;
+            --color-gold: #c5a059;
+            --color-gold-hover: #b08d4b;
+            --color-surface: rgba(255, 255, 255, 0.03);
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+            --transition-smooth: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-black);
+            color: var(--color-beige);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            color: var(--color-white);
+            font-weight: 600;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Reusable Classes */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            font-family: var(--font-body);
+        }
+
+        .btn-gold {
+            background-color: var(--color-gold);
+            color: var(--color-black);
+            border: 1px solid var(--color-gold);
+        }
+
+        .btn-gold:hover {
+            background-color: var(--color-gold-hover);
+            border-color: var(--color-gold-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(197, 160, 89, 0.2);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--color-white);
+            border: 1px solid var(--color-white);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--color-white);
+            color: var(--color-black);
+            transform: translateY(-3px);
+        }
+
+        .glass-panel {
+            background: rgba(20, 20, 20, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 40px;
+        }
+
+        /* Scroll Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            padding: 24px 0;
+            background: linear-gradient(to bottom, rgba(8,8,8,0.9) 0%, rgba(8,8,8,0) 100%);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.75rem;
+            color: var(--color-white);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        .logo span {
+            color: var(--color-gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            background: url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(8,8,8,0.9) 0%, rgba(8,8,8,0.6) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 i {
+            color: var(--color-gold);
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 40px;
+            color: var(--color-beige);
+            max-width: 600px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--color-black);
+            margin-top: -50px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .about .glass-panel {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about h2 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .about p {
+            font-size: 1.2rem;
+            color: var(--color-white);
+        }
+
+        /* Portfolio Section */
+        .portfolio h2 {
+            font-size: 3rem;
+            margin-bottom: 60px;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+        }
+
+        .portfolio-card {
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            group: portfolio;
+            background: var(--color-surface);
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: var(--transition-smooth);
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(197, 160, 89, 0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+
+        .portfolio-card:hover .portfolio-img {
+            transform: scale(1.05);
+        }
+
+        .portfolio-info {
+            padding: 24px;
+            position: relative;
+            background: linear-gradient(to top, rgba(8,8,8,1) 0%, rgba(8,8,8,0.8) 100%);
+        }
+
+        .portfolio-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        .portfolio-info p {
+            font-size: 0.9rem;
+            color: var(--color-gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Offer & Trial Section */
+        .promo-section {
+            background: linear-gradient(to right, rgba(20,20,20,0.8), rgba(20,20,20,0.8)), url('https://images.unsplash.com/photo-1498654896293-37aacf113fd9?q=80&w=1920&auto=format&fit=crop') center/cover fixed;
+            border-top: 1px solid rgba(197, 160, 89, 0.2);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+        }
+
+        .promo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: stretch;
+        }
+
+        .offer-card, .trial-card {
+            padding: 60px 40px;
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .offer-card {
+            background: rgba(197, 160, 89, 0.1);
+            border: 1px solid var(--color-gold);
+        }
+
+        .trial-card {
+            background: var(--color-surface);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .badge {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            background: var(--color-gold);
+            color: var(--color-black);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(197, 160, 89, 0.4);
+        }
+
+        .promo-section h3 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: var(--color-white);
+        }
+
+        .offer-card h3 {
+            color: var(--color-gold);
+        }
+
+        .promo-section p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--color-beige);
+        }
+
+        /* Maintenance Section */
+        .maintenance {
+            padding: 60px 0;
+            background-color: var(--color-black);
+        }
+        
+        .maintenance-box {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .maintenance-box p {
+            color: #a0a0a0;
+            font-size: 0.95rem;
+            font-style: italic;
+        }
+
+        .maintenance-icon {
+            color: var(--color-gold);
+            font-size: 1.5rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--color-black);
+            text-align: center;
+            padding-bottom: 120px;
+        }
+
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact h2 {
+            font-size: 3rem;
+            margin-bottom: 24px;
+        }
+
+        .phone-number {
+            display: block;
+            font-family: var(--font-heading);
+            font-size: 4rem;
+            color: var(--color-gold);
+            margin: 30px 0;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .phone-number:hover {
+            color: var(--color-white);
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 40px 0;
+            text-align: center;
+            background: #050505;
+        }
+
+        .footer-logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--color-white);
+            margin-bottom: 16px;
+        }
+
+        footer p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 { font-size: 3.5rem; }
+            .promo-grid { grid-template-columns: 1fr; }
+            .phone-number { font-size: 3rem; }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero-btns { flex-direction: column; }
+            .btn { text-align: center; }
+            .portfolio h2 { font-size: 2.2rem; }
+            .contact h2 { font-size: 2rem; }
+            .phone-number { font-size: 2.2rem; }
+            .glass-panel { padding: 30px 20px; }
+            .maintenance-box { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container nav-content">
+            <div class="logo">SWT <span>Agency</span></div>
+            <a href="#contact" class="btn btn-outline" style="padding: 10px 24px; font-size: 0.85rem;">Let's Talk</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content reveal">
+                <h1>Professional Websites for <i>Cafes & Restaurants</i></h1>
+                <p>Grow your business with a stunning, high-converting website that attracts more customers and elevates your brand.</p>
+                <div class="hero-btns">
+                    <a href="#offer" class="btn btn-gold">Get Free Trial Website</a>
+                    <a href="#contact" class="btn btn-outline">Contact Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about section-padding">
+        <div class="container">
+            <div class="glass-panel reveal">
+                <h2>Welcome to SWT Agency</h2>
+                <p>We build modern, high-converting websites specially designed for cafes and restaurants. We blend premium aesthetics with powerful functionality to showcase your culinary vision.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="portfolio section-padding">
+        <div class="container">
+            <h2 class="text-center reveal">Our Digital <i>Craftsmanship</i></h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-card reveal">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=800&auto=format&fit=crop" alt="Fine Dining Website Mockup" class="portfolio-img">
+                    <div class="portfolio-info">
+                        <h3>Lumina Fine Dining</h3>
+                        <p>Table Booking & Menu UI</p>
+                    </div>
+                </div>
+                <div class="portfolio-card reveal" style="transition-delay: 0.1s;">
+                    <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?q=80&w=800&auto=format&fit=crop" alt="Modern Cafe Website Mockup" class="portfolio-img">
+                    <div class="portfolio-info">
+                        <h3>The Artisan Roasters</h3>
+                        <p>E-commerce & Brand Identity</p>
+                    </div>
+                </div>
+                <div class="portfolio-card reveal" style="transition-delay: 0.2s;">
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=800&auto=format&fit=crop" alt="Bistro Website Mockup" class="portfolio-img">
+                    <div class="portfolio-info">
+                        <h3>Rustic Bistro</h3>
+                        <p>Immersive Gallery Layout</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="offer" class="promo-section section-padding">
+        <div class="container">
+            <div class="promo-grid">
+                <div class="offer-card glass-panel reveal">
+                    <h3>Limited 30 Days Offer</h3>
+                    <p>Launch your digital presence without breaking the bank. We will build your premium website strictly according to your budget for the next 30 days. Uncompromising quality, tailored to you.</p>
+                    <br>
+                    <a href="#contact" class="btn btn-gold">Claim Offer</a>
+                </div>
+                
+                <div class="trial-card glass-panel reveal" style="transition-delay: 0.2s;">
+                    <span class="badge">Free Trial Available</span>
+                    <h3 style="color: var(--color-white);">Experience Before You Buy</h3>
+                    <p>Get a <strong>FREE</strong> sample website designed specifically for your business. If you love the aesthetic and functionality, we proceed with the advance payment and launch your premium website live to the world.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="maintenance">
+        <div class="container">
+            <div class="maintenance-box reveal">
+                <div class="maintenance-icon">✦</div>
+                <p>A standard monthly maintenance fee applies post-launch to keep your website live, updated, fully secure, and running smoothly 24/7.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact section-padding">
+        <div class="container">
+            <div class="contact-content reveal">
+                <h2>Call Now to Grow Your Cafe Online</h2>
+                <p>Ready to elevate your restaurant's digital presence? Get in touch with us today to start your free trial design.</p>
+                
+                <a href="tel:9399421819" class="phone-number">9399421819</a>
+                
+                <a href="tel:9399421819" class="btn btn-gold">Call SWT Agency</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container reveal">
+            <div class="footer-logo">SWT Agency</div>
+            <p>&copy; 2026 SWT Agency. Premium Web Design for Hospitality. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const reveals = document.querySelectorAll(".reveal");
+
+            const revealOnScroll = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("active");
+                        observer.unobserve(entry.target); // Run animation once
+                    }
+                });
+            }, {
+                root: null,
+                threshold: 0.15,
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            reveals.forEach(reveal => {
+                revealOnScroll.observe(reveal);
+            });
+        });
+    </script>
+</body>
+</html>
